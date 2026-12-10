@@ -1,0 +1,25 @@
+class Solution {
+    List<List<Integer>> list = new ArrayList<>();
+     List<Integer> sum1 = new ArrayList<>();
+    public List<List<Integer>> combinationSum(int[] candidates, int target) {
+        solve(candidates,0,target,0);
+        return list;
+        
+    }
+   
+    void solve(int []arr, int index, int target, int sum) {
+        if(sum == target) {
+            list.add(new ArrayList<>(sum1));
+            return;
+        }
+        if(index == arr.length)
+        return;
+        if(sum>target) return;
+        if(sum+arr[index]<= target) {
+            sum1.add(arr[index]);
+            solve(arr, index, target, sum+arr[index]);
+            sum1.remove(sum1.size()-1);
+        }
+        solve(arr, index+1, target, sum);
+    }
+}
