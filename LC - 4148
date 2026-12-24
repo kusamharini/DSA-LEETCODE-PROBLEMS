@@ -1,0 +1,27 @@
+class Solution {
+    public int calculateScore(String word, String chars, int[] limits) {
+        HashMap<Character, Integer> map = new HashMap<>();
+        HashMap<Character, Integer> count = new HashMap<>();
+
+        for (int i = 0; i < chars.length(); i++) {
+            map.put(chars.charAt(i), limits[i]);
+      }
+        int score = 0;
+
+        for(int i = 0; i < word.length(); i++) {
+            char ch = word.charAt(i);
+
+            if(map.containsKey(ch)) {
+                int current = count.getOrDefault(ch, 0);
+
+                if(current < map.get(ch)) {
+                    score++;
+                    count.put(ch, current + 1);
+                    
+                }
+            }
+        }
+        return score;
+        
+    }
+}
