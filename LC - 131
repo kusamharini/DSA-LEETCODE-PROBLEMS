@@ -1,0 +1,23 @@
+class Solution {
+    public List<List<String>> partition(String s) {
+        List<List<String>> res = new ArrayList<>();
+        dfs(s, 0, new ArrayList<>(), res);
+        return res;
+  }
+
+  void dfs(String s, int i, List<String> p, List<List<String>> res) {
+  if (i == s.length()) {
+    res.add(new ArrayList<>(p));
+    return;
+  }
+
+  for (int j = i + 1; j <= s.length(); j++) {
+    String sub = s.substring(i,j);
+    if(sub.equals(new StringBuilder(sub).reverse().toString())) {
+    p.add(sub); 
+    dfs(s, j,p,res);
+    p.remove(p.size() - 1);
+   }
+  }
+ }
+}
