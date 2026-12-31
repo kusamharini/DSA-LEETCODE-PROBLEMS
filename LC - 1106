@@ -2,14 +2,13 @@ class Solution {
     public boolean parseBoolExpr(String expression) {
         Stack<Character> st = new Stack<>();
         for (char currChar : expression.toCharArray()) {
-            if (currChar == ','  currChar == '(') continue;
+            if (currChar == ',' || currChar == '(') continue;
             if (
-                currChar == 't' 
-                currChar == 'f' 
-                currChar == '!' 
+                currChar == 't' ||
+                currChar == 'f' ||
+                currChar == '!' ||
                 currChar == '&' ||
-                currChar == '|' 
-            ) {
+                currChar == '|' ) {
                 st.push(currChar);
             }
             else if (currChar == ')' ) {
