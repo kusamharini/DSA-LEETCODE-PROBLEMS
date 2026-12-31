@@ -1,0 +1,23 @@
+class Solution {
+    public long countPairs(int[] nums, int d) {
+        long[] freq = new long[82];
+        long ans = 0L;
+
+        for(int j = 0; j < nums.length; j++) {
+            if(j - d >= 0) {
+                freq[digitSum(nums[j - d])]++;
+          }
+            ans += freq[digitSum(nums[j])];
+        }
+
+        return ans;
+     }
+private int digitSum(int x) {
+    int s = 0;
+    while(x > 0) {
+        s += x % 10;
+        x /= 10;
+    }
+    return s;
+    }
+  }
