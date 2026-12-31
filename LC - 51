@@ -1,0 +1,30 @@
+class Solution {
+    public List<List<String>> solveNQueens(int n) {
+        List<List<String>> res = new ArrayList<>();
+        char[][] board = new char[n][n];
+        for (char[] row : board) Arrays.fill(row, '.');
+        
+        backtrack(0, n, board, res, new boolean[n], new boolean[2 * n], new boolean[2 * n]);
+        return res;
+    }
+
+    private void backtrack(int r, int n, char[][] board, List<List<String>> res,
+                           boolean[] cols, boolean[] d1, boolean[] d2) {
+        if (r == n) {
+            List<String> copy = new ArrayList<>();
+            for (char[] row : board) copy.add(new String(row));
+            res.add(copy);
+            return;
+        }
+        for (int c = 0; c < n; c++) {
+            if (cols[c] || d1[r - c + n] || d2[r + c]) continue;
+            board[r][c] = 'Q';
+            cols[c] = d1[r - c + n] = d2[r + c] = true;
+            
+            backtrack(r + 1, n, board, res, cols, d1, d2);
+            
+            board[r][c] = '.';
+            cols[c] = d1[r - c + n] = d2[r + c] = false;
+        }
+    }
+}
